@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bilbia Kids – Desenhos Animados Bíblicos Online</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --blue:#1A8FE3;--yellow:#FFD93D;--green:#4CAF50;--gold:#F7B731;
+  --orange:#FF6B35;--purple:#7C3AED;--pink:#FF4E8A;--dark:#1a1a2e;
+}
+body{font-family:'Poppins',sans-serif;overflow-x:hidden;color:#333}
+a{text-decoration:none}
+.btn-primary{
+  background:linear-gradient(135deg,var(--orange),var(--pink));
+  color:#fff;font-family:'Baloo 2',cursive;font-weight:800;
+  padding:18px 36px;border-radius:50px;font-size:1.2rem;
+  display:inline-block;cursor:pointer;border:none;
+  box-shadow:0 8px 25px rgba(255,107,53,.45);
+  transition:transform .2s,box-shadow .2s;text-align:center
+}
+.btn-primary:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 32px rgba(255,107,53,.55)}
+.btn-secondary{
+  background:#fff;color:var(--blue);font-family:'Baloo 2',cursive;
+  font-weight:700;padding:14px 30px;border-radius:50px;font-size:1rem;
+  display:inline-block;cursor:pointer;border:3px solid var(--blue);
+  transition:all .2s;text-align:center
+}
+.btn-secondary:hover{background:var(--blue);color:#fff}
+.badge{background:var(--yellow);color:#333;font-weight:700;padding:4px 14px;border-radius:20px;font-size:.85rem;display:inline-block}
+
+/* ── HERO ── */
+#hero{
+  background:linear-gradient(135deg,#0f4c8a 0%,#1A8FE3 50%,#00c6a2 100%);
+  padding:60px 20px 80px;text-align:center;position:relative;overflow:hidden
+}
+#hero::before{
+  content:'';position:absolute;top:-60px;left:-60px;width:300px;height:300px;
+  background:rgba(255,217,61,.15);border-radius:50%
+}
+#hero::after{
+  content:'';position:absolute;bottom:-80px;right:-80px;width:400px;height:400px;
+  background:rgba(255,78,138,.12);border-radius:50%
+}
+.hero-badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.hero-badge{
+  background:rgba(255,255,255,.2);color:#fff;
+  padding:6px 16px;border-radius:20px;font-size:.82rem;font-weight:600;
+  backdrop-filter:blur(6px);display:flex;align-items:center;gap:6px
+}
+#hero h1{
+  font-family:'Baloo 2',cursive;font-size:clamp(2rem,6vw,3.4rem);
+  color:#fff;line-height:1.2;margin-bottom:18px;position:relative;z-index:1
+}
+#hero h1 span{color:var(--yellow)}
+#hero p.sub{
+  color:rgba(255,255,255,.92);font-size:clamp(1rem,2.5vw,1.2rem);
+  max-width:640px;margin:0 auto 32px;line-height:1.7
+}
+.hero-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+.hero-chars{
+  display:flex;justify-content:center;gap:20px;margin-top:48px;flex-wrap:wrap
+}
+.char-card{
+  background:rgba(255,255,255,.15);backdrop-filter:blur(8px);
+  border-radius:20px;padding:18px 22px;color:#fff;text-align:center;
+  border:2px solid rgba(255,255,255,.25);min-width:110px
+}
+.char-card .emoji{font-size:2.4rem;display:block;margin-bottom:6px}
+.char-card span{font-size:.8rem;font-weight:600}
+
+/* ── PROBLEMA ── */
+#problema{
+  background:linear-gradient(135deg,#fff8e1,#fff);
+  padding:70px 20px;text-align:center
+}
+#problema h2{font-family:'Baloo 2',cursive;font-size:clamp(1.6rem,4vw,2.4rem);color:#c0392b;margin-bottom:16px}
+#problema p{max-width:640px;margin:0 auto 28px;line-height:1.8;color:#555;font-size:1.05rem}
+.solucao-box{
+  background:linear-gradient(135deg,var(--blue),#00c6a2);
+  color:#fff;border-radius:24px;padding:32px;max-width:620px;
+  margin:0 auto;font-size:1.1rem;font-weight:600;line-height:1.7;
+  box-shadow:0 10px 30px rgba(26,143,227,.3)
+}
+.solucao-box .big{font-family:'Baloo 2',cursive;font-size:1.5rem;display:block;margin-bottom:8px}
+
+/* ── BENEFÍCIOS ── */
+#beneficios{background:#f0f7ff;padding:70px 20px;text-align:center}
+#beneficios h2{font-family:'Baloo 2',cursive;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--dark);margin-bottom:8px}
+#beneficios .sub2{color:#666;margin-bottom:40px;font-size:1rem}
+.benefits-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;max-width:1000px;margin:0 auto
+}
+.benefit-card{
+  background:#fff;border-radius:20px;padding:28px 22px;
+  box-shadow:0 4px 20px rgba(0,0,0,.07);transition:transform .2s;
+  border-top:4px solid var(--blue)
+}
+.benefit-card:hover{transform:translateY(-5px)}
+.benefit-card:nth-child(2){border-color:var(--yellow)}
+.benefit-card:nth-child(3){border-color:var(--green)}
+.benefit-card:nth-child(4){border-color:var(--orange)}
+.benefit-card:nth-child(5){border-color:var(--pink)}
+.benefit-card:nth-child(6){border-color:var(--purple)}
+.benefit-card:nth-child(7){border-color:var(--gold)}
+.benefit-card:nth-child(8){border-color:#00c6a2}
+.benefit-icon{font-size:2.4rem;margin-bottom:12px;display:block}
+.benefit-card h3{font-family:'Baloo 2',cursive;font-size:1.1rem;margin-bottom:8px;color:var(--dark)}
+.benefit-card p{font-size:.9rem;color:#666;line-height:1.6}
+
+/* ── GALERIA ── */
+#galeria{background:linear-gradient(135deg,#1a1a2e,#16213e);padding:70px 20px;text-align:center}
+#galeria h2{font-family:'Baloo 2',cursive;font-size:clamp(1.6rem,4vw,2.4rem);color:#fff;margin-bottom:8px}
+#galeria .sub2{color:rgba(255,255,255,.7);margin-bottom:40px}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:1000px;margin:0 auto}
+.story-card{
+  border-radius:20px;overflow:hidden;
+  background:linear-gradient(135deg,var(--blue),#00c6a2);
+  position:relative;cursor:pointer;transition:transform .2s
+}
+.story-card:nth-child(2){background:linear-gradient(135deg,#7C3AED,#FF4E8A)}
+.story-card:nth-child(3){background:linear-gradient(135deg,#F7B731,var(--orange))}
+.story-card:nth-child(4){background:linear-gradient(135deg,#4CAF50,#00c6a2)}
+.story-card:nth-child(5){background:linear-gradient(135deg,#FF6B35,#FF4E8A)}
+.story-card:nth-child(6){background:linear-gradient(135deg,#1A8FE3,#7C3AED)}
+.story-card:hover{transform:scale(1.03)}
+.story-inner{padding:40px 20px 28px;text-align:center}
+.story-emoji{font-size:3.5rem;display:block;margin-bottom:12px}
+.play-btn{
+  background:rgba(255,255,255,.25);border:3px solid #fff;
+  width:56px;height:56px;border-radius:50%;display:flex;
+  align-items:center;justify-content:center;margin:14px auto;
+  font-size:1.4rem;backdrop-filter:blur(4px)
+}
+.story-card h3{font-family:'Baloo 2',cursive;font-size:1.15rem;color:#fff;margin-bottom:6px}
+.story-card p{font-size:.82rem;color:rgba(255,255,255,.85)}
+
+/* ── DEPOIMENTOS ── */
+#depoimentos{background:#fff;padding:70px 20px;text-align:center}
+#depoimentos h2{font-family:'Baloo 2',cursive;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--dark);margin-bottom:8px}
+#depoimentos .sub2{color:#666;margin-bottom:16px}
+.counter-bar{
+  background:linear-gradient(135deg,var(--blue),#00c6a2);
+  border-radius:16px;padding:20px 30px;display:inline-flex;
+  gap:40px;flex-wrap:wrap;justify-content:center;margin-bottom:40px
+}
+.counter-item{color:#fff;text-align:center}
+.counter-item .num{font-family:'Baloo 2',cursive;font-size:2rem;font-weight:800;display:block}
+.counter-item .lbl{font-size:.78rem;opacity:.9}
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:1000px;margin:0 auto}
+.test-card{
+  background:#f8f9ff;border-radius:20px;padding:26px;
+  text-align:left;border-left:5px solid var(--blue)
+}
+.test-card:nth-child(2){border-color:var(--pink)}
+.test-card:nth-child(3){border-color:var(--green)}
+.test-card:nth-child(4){border-color:var(--gold)}
+.stars{color:var(--gold);font-size:1.1rem;margin-bottom:10px}
+.test-card p{font-size:.93rem;color:#444;line-height:1.7;font-style:italic;margin-bottom:14px}
+.test-author{display:flex;align-items:center;gap:12px}
+.avatar{
+  width:44px;height:44px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;background:linear-gradient(135deg,var(--blue),#00c6a2)
+}
+.test-card:nth-child(2) .avatar{background:linear-gradient(135deg,var(--pink),var(--purple))}
+.test-card:nth-child(3) .avatar{background:linear-gradient(135deg,var(--green),#00c6a2)}
+.test-card:nth-child(4) .avatar{background:linear-gradient(135deg,var(--gold),var(--orange))}
+.author-info strong{display:block;font-size:.9rem;color:var(--dark)}
+.author-info span{font-size:.78rem;color:#888}
+
+/* ── 3 PASSOS ── */
+#passos{background:linear-gradient(135deg,#f0fff4,#e8f4ff);padding:70px 20px;text-align:center}
+#passos h2{font-family:'Baloo 2',cursive;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--dark);margin-bottom:8px}
+#passos .sub2{color:#666;margin-bottom:40px}
+.steps-row{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;max-width:900px;margin:0 auto 36px}
+.step-card{
+  background:#fff;border-radius:24px;padding:36px 28px;
+  flex:1;min-width:220px;max-width:280px;
+  box-shadow:0 4px 20px rgba(0,0,0,.08);position:relative
+}
+.step-num{
+  width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),#00c6a2);
+  color:#fff;font-family:'Baloo 2',cursive;font-size:1.6rem;font-weight:800;
+  display:flex;align-items:center;justify-content:center;margin:0 auto 16px
+}
+.step-card:nth-child(2) .step-num{background:linear-gradient(135deg,var(--orange),var(--pink))}
+.step-card:nth-child(3) .step-num{background:linear-gradient(135deg,var(--green),#00c6a2)}
+.step-card h3{font-family:'Baloo 2',cursive;font-size:1.15rem;margin-bottom:8px;color:var(--dark)}
+.step-card p{font-size:.9rem;color:#666;line-height:1.6}
+.step-emoji{font-size:2rem;margin-bottom:10px;display:block}
+.timer-badge{
+  background:var(--yellow);color:#333;font-weight:700;
+  padding:10px 24px;border-radius:30px;font-size:1rem;
+  display:inline-block;margin-top:8px
+}
+
+/* ── PREÇOS ── */
+#precos{background:#fff;padding:70px 20px;text-align:center}
+#precos h2{font-family:'Baloo 2',cursive;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--dark);margin-bottom:8px}
+#precos .sub2{color:#666;margin-bottom:40px}
+.plans-row{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;max-width:800px;margin:0 auto}
+.plan-card{
+  background:#f8f9ff;border-radius:24px;padding:36px 28px;
+  flex:1;min-width:240px;max-width:340px;border:3px solid #e0e8ff;
+  position:relative;transition:transform .2s
+}
+.plan-card.featured{
+  background:linear-gradient(135deg,#1A8FE3,#00c6a2);
+  border-color:transparent;color:#fff;transform:scale(1.04)
+}
+.plan-card.featured:hover{transform:scale(1.07)}
+.plan-card:not(.featured):hover{transform:translateY(-4px)}
+.plan-tag{
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  background:var(--yellow);color:#333;padding:4px 18px;
+  border-radius:20px;font-weight:800;font-size:.82rem;white-space:nowrap
+}
+.plan-icon{font-size:2.5rem;margin-bottom:12px;display:block}
+.plan-card h3{font-family:'Baloo 2',cursive;font-size:1.5rem;margin-bottom:6px}
+.plan-price{font-family:'Baloo 2',cursive;font-size:2.8rem;font-weight:800;margin:10px 0}
+.plan-price sup{font-size:1.2rem;vertical-align:top;margin-top:10px;display:inline-block}
+.plan-price .period{font-size:.9rem;font-weight:400}
+.plan-features{list-style:none;margin:20px 0 28px;text-align:left}
+.plan-features li{padding:6px 0;font-size:.93rem;display:flex;align-items:center;gap:8px}
+.plan-features li::before{content:'✅';font-size:.9rem}
+.plan-card.featured .plan-features li::before{content:'⭐'}
+.plan-cta{width:100%;padding:14px;border-radius:30px;font-family:'Baloo 2',cursive;font-weight:800;font-size:1rem;cursor:pointer;border:none;transition:all .2s}
+.plan-card:not(.featured) .plan-cta{background:var(--blue);color:#fff}
+.plan-card.featured .plan-cta{background:#fff;color:var(--blue)}
+
+/* ── CTA FINAL ── */
+#cta-final{
+  background:linear-gradient(135deg,#0f4c8a,#1A8FE3,#00c6a2);
+  padding:80px 20px;text-align:center;position:relative;overflow:hidden
+}
+#cta-final::before{content:'✝';position:absolute;top:20px;right:40px;font-size:6rem;color:rgba(255,255,255,.06)}
+#cta-final h2{font-family:'Baloo 2',cursive;font-size:clamp(1.8rem,5vw,3rem);color:#fff;margin-bottom:16px;line-height:1.3}
+#cta-final h2 span{color:var(--yellow)}
+#cta-final p{color:rgba(255,255,255,.9);font-size:1.05rem;max-width:580px;margin:0 auto 32px;line-height:1.7}
+.trust-row{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.trust-item{color:rgba(255,255,255,.85);font-size:.88rem;display:flex;align-items:center;gap:6px}
+
+/* ── FOOTER ── */
+footer{background:#1a1a2e;color:rgba(255,255,255,.7);text-align:center;padding:28px 20px;font-size:.85rem}
+footer strong{color:#fff}
+
+/* ── FLOATING ── */
+.floating{animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.pulse{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 8px 25px rgba(255,107,53,.45)}50%{box-shadow:0 12px 40px rgba(255,107,53,.75)}}
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div style="max-width:720px;margin:24px auto 0;border-radius:20px;overflow:hidden;box-shadow:0 16px 48px rgba(0,0,0,.4);position:relative;z-index:1">
+    <div style="position:relative;padding-bottom:56.25%;height:0">
+      <iframe
+        width="560" height="315"
+        src="https://www.youtube.com/embed/MQs8VMSZf08?si=Zx4AtALIEVgOf9m_"
+        title="YouTube video player"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+        style="position:absolute;top:0;left:0;width:100%;height:100%">
+      </iframe>
+    </div>
+  </div>
+  <div class="hero-badges" style="margin-top:32px">
+    <div class="hero-badge">🌐 100% Online</div>
+    <div class="hero-badge">📵 Sem Download</div>
+    <div class="hero-badge">✝️ Conteúdo Cristão</div>
+    <div class="hero-badge">🔒 Seguro para Crianças</div>
+  </div>
+  <h1>Bilbia Kids:<br><span>Histórias da Bíblia em Desenhos Animados Incríveis</span><br>– Direto no Seu Navegador!</h1>
+  <p class="sub">Sem baixar app! Sem instalação! Acesse agora e veja seus filhos se divertirem aprendendo sobre Deus com animações lindas e lições de fé. 🙏</p>
+  <div class="hero-ctas">
+    <a href="#" class="btn-primary pulse">🎉 Acessar Bilbia Kids Agora (Grátis!)</a>
+    <a href="#galeria" class="btn-secondary">▶️ Ver Histórias Gratuitas</a>
+  </div>
+  <div class="hero-chars">
+    <div class="char-card floating" style="animation-delay:.2s">
+      <span class="emoji">⛵</span><span>Arca de Noé</span>
+    </div>
+    <div class="char-card floating" style="animation-delay:.6s">
+      <span class="emoji">🪨</span><span>Davi & Golias</span>
+    </div>
+    <div class="char-card floating" style="animation-delay:1s">
+      <span class="emoji">✨</span><span>Nascimento de Jesus</span>
+    </div>
+    <div class="char-card floating" style="animation-delay:1.4s">
+      <span class="emoji">🍞</span><span>Milagre dos Pães</span>
+    </div>
+    <div class="char-card floating" style="animation-delay:1.8s">
+      <span class="emoji">🌊</span><span>Tempestade Acalmada</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROBLEMA + SOLUÇÃO ══ -->
+<section id="problema">
+  <div class="badge">😓 Você já passou por isso?</div>
+  <h2 style="margin-top:12px">Cansado de apps que precisam<br>ser baixados e atualizados?</h2>
+  <p>Pais querem conteúdo bom para os filhos, mas odeiam esperar downloads, ocupar espaço no celular ou lidar com instalações complicadas. Atualizações que travam, erros de instalação, espaço esgotado… Tudo isso acaba com a paciência!</p>
+  <div class="solucao-box">
+    <span class="big">✅ No Bilbia Kids, tudo é diferente!</span>
+    Abra o navegador e pronto — seus filhos mergulham nas histórias da Bíblia em segundos. Nenhum download. Nenhuma instalação. Nenhuma complicação.<br><br>
+    <strong>🌈 A Bíblia ganha vida online – colorida, animada e cheia de fé!</strong>
+  </div>
+</section>
+
+<!-- ══ BENEFÍCIOS ══ -->
+<section id="beneficios">
+  <div class="badge">🌟 Por que as famílias amam</div>
+  <h2 style="margin-top:12px">Tudo que o Bilbia Kids oferece</h2>
+  <p class="sub2">Uma experiência completa para plantar a fé no coração dos seus filhos</p>
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <span class="benefit-icon">🌐</span>
+      <h3>100% Online</h3>
+      <p>Acesse de qualquer dispositivo — celular, tablet ou computador — sem baixar absolutamente nada.</p>
+    </div>
+    <div class="benefit-card">
+      <span class="benefit-icon">🎨</span>
+      <h3>Animações Vibrantes</h3>
+      <p>Desenhos animados profissionais e coloridos que prendem a atenção das crianças do início ao fim.</p>
+    </div>
+    <div class="benefit-card">
+      <span class="benefit-icon">📖</span>
+      <h3>Histórias Clássicas</h3>
+      <p>Noé e a Arca, Davi e Golias, Nascimento de Jesus, Milagre dos Pães e muito mais!</p>
+    </div>
+    <div class="benefit-card">
+      <span class="benefit-icon">❤️</span>
+      <h3>Lições de Vida</h3>
+      <p>Amor, coragem, perdão, obediência e confiança em Deus ensinados de forma leve e divertida.</p>
+    </div>
+    <div class="benefit-card">
+      <span class="benefit-icon">🛡️</span>
+      <h3>Seguro e Familiar</h3>
+      <p>Sem violência, sem anúncios invasivos. Conteúdo 100% cristão, aprovado pelos pais.</p>
+    </div>
+    <div class="benefit-card">
+      <span class="benefit-icon">🎮</span>
+      <h3>Interativo e Divertido</h3>
+      <p>Clique para animar cenas, quizzes leves e atividades que tornam o aprendizado brincadeira.</p>
+    </div>
+    <div class="benefit-card">
+      <span class="benefit-icon">🎁</span>
+      <h3>Gratuito para Começar</h3>
+      <p>Várias histórias liberadas sem precisar de cartão ou cadastro. Teste agora mesmo!</p>
+    </div>
+    <div class="benefit-card">
+      <span class="benefit-icon">⚡</span>
+      <h3>Acesso Instantâneo</h3>
+      <p>Funciona rápido no Wi-Fi ou nos dados do celular. Em segundos seus filhos já estão assistindo!</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GALERIA ══ -->
+<section id="galeria">
+  <div class="badge" style="background:rgba(255,255,255,.2);color:#fff">🎬 Prévia das Histórias</div>
+  <h2 style="margin-top:12px">Escolha uma história e assista agora!</h2>
+  <p class="sub2">Toque em qualquer episódio e a aventura começa imediatamente</p>
+  <div class="gallery-grid">
+    <div class="story-card">
+      <div class="story-inner">
+        <span class="story-emoji">⛵🌧️</span>
+        <div class="play-btn">▶️</div>
+        <h3>A Arca de Noé</h3>
+        <p>Toque e veja os animais entrarem na arca!</p>
+      </div>
+    </div>
+    <div class="story-card">
+      <div class="story-inner">
+        <span class="story-emoji">🪨⚔️</span>
+        <div class="play-btn">▶️</div>
+        <h3>Davi e Golias</h3>
+        <p>Uma lição de coragem e fé em Deus!</p>
+      </div>
+    </div>
+    <div class="story-card">
+      <div class="story-inner">
+        <span class="story-emoji">⭐👶</span>
+        <div class="play-btn">▶️</div>
+        <h3>Nascimento de Jesus</h3>
+        <p>A história mais linda de amor do mundo!</p>
+      </div>
+    </div>
+    <div class="story-card">
+      <div class="story-inner">
+        <span class="story-emoji">🍞🐟</span>
+        <div class="play-btn">▶️</div>
+        <h3>Milagre dos Pães</h3>
+        <p>Jesus alimenta cinco mil pessoas!</p>
+      </div>
+    </div>
+    <div class="story-card">
+      <div class="story-inner">
+        <span class="story-emoji">🌊✋</span>
+        <div class="play-btn">▶️</div>
+        <h3>Jesus Acalma a Tempestade</h3>
+        <p>Nunca tenha medo quando Deus está com você!</p>
+      </div>
+    </div>
+    <div class="story-card">
+      <div class="story-inner">
+        <span class="story-emoji">🦁😊</span>
+        <div class="play-btn">▶️</div>
+        <h3>Daniel na Cova dos Leões</h3>
+        <p>A fé que protege mesmo nas horas difíceis!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DEPOIMENTOS ══ -->
+<section id="depoimentos">
+  <div class="badge">💬 O que os pais dizem</div>
+  <h2 style="margin-top:12px">Famílias que já estão vivendo essa experiência</h2>
+  <div class="counter-bar" style="margin-top:20px">
+    <div class="counter-item"><span class="num">12.400+</span><span class="lbl">crianças assistindo todo dia</span></div>
+    <div class="counter-item"><span class="num">⭐ 4.9</span><span class="lbl">avaliação média dos pais</span></div>
+    <div class="counter-item"><span class="num">38+</span><span class="lbl">histórias disponíveis</span></div>
+  </div>
+  <div class="testimonials-grid">
+    <div class="test-card">
+      <div class="stars">★★★★★</div>
+      <p>"Abri no celular da minha filha e ela não parou mais! Sem baixar nada, perfeito para usar na hora que a gente quer. Ela adora a história da Arca de Noé!"</p>
+      <div class="test-author">
+        <div class="avatar">👩</div>
+        <div class="author-info"><strong>Ana Paula S.</strong><span>Mãe de 2 filhos · Cariacica/ES</span></div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="stars">★★★★★</div>
+      <p>"Meu filho de 6 anos pediu para assistir todo dia antes de dormir. Ele aprendeu a orar por conta própria depois de ver as histórias. Me emocionei!"</p>
+      <div class="test-author">
+        <div class="avatar">👨</div>
+        <div class="author-info"><strong>Marcos R.</strong><span>Pai de 1 filho · São Paulo/SP</span></div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="stars">★★★★★</div>
+      <p>"Uso com minha filha de 5 anos no tablet da escola. Sem precisar instalar nada, a professora adorou. As animações são lindas e as crianças ficam encantadas!"</p>
+      <div class="test-author">
+        <div class="avatar">👩‍🏫</div>
+        <div class="author-info"><strong>Pastora Cláudia M.</strong><span>Escola bíblica infantil · Fortaleza/CE</span></div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="stars">★★★★★</div>
+      <p>"Minha neta de 8 anos começou a contar as histórias da Bíblia para os amiguinhos dela. Nunca vi ela tão animada com algo de fé. Obrigada, Bilbia Kids!"</p>
+      <div class="test-author">
+        <div class="avatar">👵</div>
+        <div class="author-info"><strong>Dona Terezinha</strong><span>Avó de 3 netos · Belo Horizonte/MG</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 3 PASSOS ══ -->
+<section id="passos">
+  <div class="badge">🚀 Super fácil de começar</div>
+  <h2 style="margin-top:12px">Como Começar em 3 Passos</h2>
+  <p class="sub2">Funciona em qualquer dispositivo. Não precisa ser expert em tecnologia!</p>
+  <div class="steps-row">
+    <div class="step-card">
+      <span class="step-emoji">👆</span>
+      <div class="step-num">1</div>
+      <h3>Clique em "Acessar Agora"</h3>
+      <p>Qualquer navegador funciona — Chrome, Safari, Firefox. No celular, tablet ou PC.</p>
+    </div>
+    <div class="step-card">
+      <span class="step-emoji">📖</span>
+      <div class="step-num">2</div>
+      <h3>Escolha uma história bíblica</h3>
+      <p>Dezenas de episódios animados esperando pelo seu filho. Clique e explore!</p>
+    </div>
+    <div class="step-card">
+      <span class="step-emoji">🎉</span>
+      <div class="step-num">3</div>
+      <h3>Assista, brinque e aprenda!</h3>
+      <p>Seu filho mergulha nas histórias de Jesus e aprende com alegria e diversão.</p>
+    </div>
+  </div>
+  <div class="timer-badge">⚡ Leva menos de 10 segundos para começar!</div>
+</section>
+
+<!-- ══ PREÇOS ══ -->
+<section id="precos">
+  <div class="badge">💰 Planos e Preços</div>
+  <h2 style="margin-top:12px">Comece de graça. Cresça na fé.</h2>
+  <p class="sub2">Sem cartão de crédito obrigatório para começar!</p>
+  <div class="plans-row">
+    <div class="plan-card">
+      <span class="plan-icon">🎁</span>
+      <h3>Gratuito</h3>
+      <div class="plan-price" style="color:var(--blue)"><sup>R$</sup>0<span class="period">/mês</span></div>
+      <ul class="plan-features">
+        <li>Acesso a histórias selecionadas</li>
+        <li>Sem cadastro obrigatório</li>
+        <li>Sem cartão de crédito</li>
+        <li>100% online, no navegador</li>
+        <li>Atualizado com novos episódios</li>
+      </ul>
+      <button class="plan-cta">Começar Grátis Agora</button>
+    </div>
+    <div class="plan-card featured">
+      <div class="plan-tag">🌟 Mais Popular</div>
+      <span class="plan-icon">👑</span>
+      <h3>Premium</h3>
+      <div class="plan-price"><sup>R$</sup>19<span class="period">/mês</span></div>
+      <ul class="plan-features">
+        <li>Todas as histórias desbloqueadas</li>
+        <li>Novos episódios toda semana</li>
+        <li>Atividades interativas e quizzes</li>
+        <li>Sem anúncios de qualquer tipo</li>
+        <li>Acesso em múltiplos dispositivos</li>
+        <li>Modo offline (em breve!)</li>
+      </ul>
+      <button class="plan-cta">Assinar Premium</button>
+    </div>
+  </div>
+  <p style="margin-top:24px;color:#888;font-size:.9rem">💳 Cancele quando quiser · 🔒 Pagamento 100% seguro</p>
+</section>
+
+<!-- ══ CTA FINAL ══ -->
+<section id="cta-final">
+  <h2>Plante a semente da fé no coração<br>dos seus filhos <span>HOJE</span><br>– sem complicação!</h2>
+  <p>Não espere download. Não espere instalação. Abra no navegador agora mesmo e veja seus filhos se encantarem com as histórias de Deus. Milhares de famílias já estão usando!</p>
+  <a href="#" class="btn-primary pulse" style="font-size:1.3rem;padding:22px 44px">
+    🙏 Acessar Bilbia Kids Gratuitamente Agora
+  </a>
+  <div class="trust-row">
+    <div class="trust-item">🔒 Site Seguro</div>
+    <div class="trust-item">📵 Sem Download</div>
+    <div class="trust-item">✝️ Conteúdo Cristão</div>
+    <div class="trust-item">👨‍👩‍👧 Para Toda a Família</div>
+    <div class="trust-item">⚡ Acesso Instantâneo</div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <p>© 2024 <strong>Bilbia Kids</strong> · Desenhando a fé no coração das crianças 🙏</p>
+  <p style="margin-top:8px;font-size:.8rem">Conteúdo bíblico seguro · 100% online · Para crianças de 4 a 10 anos</p>
+</footer>
+
+</body>
+</html>
